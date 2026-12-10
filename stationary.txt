@@ -1,0 +1,6 @@
+raw four-walk proxy mass 121/6272, rare-prefix mass 187/23520, high-codegree mass 25/2688
+endpoint orientations (far-first): 206 saturated pairs, remaining saturated mass 223/13440
+endpoint orientations (near-first): 40 saturated pairs, remaining saturated mass 1/392
+11 ambient/subgraph tests; all path probabilities and edge marginals exact
+raw proxy weights: four-step, both side-conditioned, and incoming-wedge bounds checked exactly
+four-walk counts by first prefix [('high', 1221), ('other', 141014), ('proxy', 8046), ('rare', 1291)]

@@ -1,0 +1,536 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[letterpaper,textwidth=6.36in,top=.92in,bottom=.86in,includefoot]{geometry}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Even-cycle Turán numbers without a logarithmic factor},pdfauthor={Peiwei Wu and Qian Peng}}
+\DeclareMathOperator{\ex}{ex}
+\DeclareMathOperator{\arsinh}{arsinh}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}[lemma]{Proposition}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\preprint}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\title{Even-cycle Tur\'an numbers without a logarithmic factor}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 11, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each fixed integer \(k\ge4\), we prove that the leading coefficient in the upper bound for \(\ex(n,C_{2k})\) on the scale \(n^{1+1/k}\) is at most
+\(\tfrac12(\sqrt6+\arsinh\sqrt2)\sqrt{k}\). This removes a factor of \(\sqrt{\log k}\) from the previous bound. In three consecutive distance layers we control, at every degree threshold, the number of parents of a vertex above that threshold. A square-root weight propagates this control along a path. For \(C_8\) we obtain leading coefficients \(0.818940\) in general graphs and \(0.691360\) in bipartite graphs of the same total order, both with linear additive error. For \(C_{10}\) a sharp local bound of 48 paths gives the coefficient \(48^{1/5}/2\).
+\end{abstract}
+
+\section{Introduction}
+
+How does the cost of forbidding one even cycle depend on its length? Write \(\ex(n,C_{2k})\) for the largest number of edges in a simple \(n\)-vertex graph containing no cycle of length \(2k\), and put
+\[
+ d=k-1,\qquad p=1+1/k,\qquad
+ \gamma_k=\limsup_{n\to\infty}\frac{\ex(n,C_{2k})}{n^p}.
+\]
+Bondy and Simonovits~\cite{BS} proved that \(\gamma_k=O(k)\). Verstra\"ete~\cite{V} obtained \(8(k-1)\) as an upper bound, and Pikhurko~\cite{P} proved
+\(\ex(n,C_{2k})\le(k-1)n^p+16(k-1)n\).
+Bukh and Jiang~\cite{BJ} introduced a three-layer analysis that gives \(\gamma_k\le80\sqrt{k}\log k\) in their corrected theorem. He~\cite[Theorem~1]{He} obtained \(\gamma_k\le16\sqrt{5k\log k}\). All logarithms are natural.
+
+\begin{mainthm}\label{thA}
+For each fixed integer \(k\ge4\),
+\begin{equation}\label{eq:main}
+ \ex(n,C_{2k})\le
+ \frac{\sqrt6+\arsinh\sqrt2}{2}\,\sqrt{k}\,n^{1+1/k}
+ +O_k\bigl(n^{1+1/k-1/[k(k-1)]}\bigr).
+\end{equation}
+\end{mainthm}
+In particular \(\sup_{k\ge4}\gamma_k/\sqrt{k}\le1.797853\). The implicit constant in \eqref{eq:main} may depend on \(k\). The growth rate in \(n\) remains open for most \(k\). The known constructions attain the exponent \(1+1/k\) for \(k=2,3,5\)~\cite{P}.
+
+Run a breadth-first search to depth \(k\) in a \(C_{2k}\)-free graph and order the parents of each vertex by their own parent counts. After deleting a small exceptional set of edges we bound the \(j\)th count by \(4+(2k-3)/j\). A direct two-step count sums this harmonic bound and costs \(O(k\log k)\). The sum of its square roots over the first \(t\) parents is \(O(\sqrt{kt})\), an estimate that can be iterated at each step (Sections~\ref{sec:layers} and~\ref{sec:transfer}).
+
+For short paths one can retain the constraints seen from both endpoints. The following statements use the two endpoint searches defined in Section~\ref{sec:layers}.
+\begin{mainthm}\label{thB}
+Put \(t=(2/3)^{1/4}\), \(s=1-t\), and
+\[
+ B_8=\frac{3^{1/4}}{1+t},\qquad
+ C_8^*=\frac{2\,6^{1/4}+sB_8}{4-s}.
+\]
+Then \(\ex(n,C_8)\le C_8^* n^{5/4}+O(n)\). For bipartite graphs of total order \(n\) the bound is \(B_8 n^{5/4}+O(n)\). Here \(C_8^*=0.8189397542\ldots\) and \(B_8=0.6913598590\ldots\).
+\end{mainthm}
+
+\begin{mainthm}\label{thC}
+In the layered model of Section~\ref{sec:local}, the largest intersecting family of paths with internal degree bound \(d\) has size \(M(k,d)=d^{k-2}\). For paths retained by the two endpoint searches in \(C_{2k}\)-free graphs, the exact local maxima at \(k=4,5\) are \(9,48\), respectively. In particular,
+\[
+ \gamma_5\le 48^{1/5}/2,\qquad
+ \gamma_6\le 500^{1/6}/2,\qquad
+ \gamma_7\le 6300^{1/7}/2,\qquad
+ \gamma_8\le 83664^{1/8}/2 .
+\]
+\end{mainthm}
+
+Two copies of \(K_{3,3}\) meeting at a vertex already realize the obstruction for the octagon. Choose an endpoint in each block on the side of the common vertex. There are nine four-edge paths between the endpoints, and every cycle stays in one block. A uniform pointwise improvement on nine is therefore impossible. Section~\ref{sec:eight} shows how nine-path pairs force an orientation on edges which occur often. Two successive steps then converge on their common vertex, so the maximum cut of the host bounds the stationary mass of such paths. This extends a line of work on the hexagon due to F\"uredi, Naor and Verstra\"ete~\cite{FNV} and Das, Islam, Mohapatra and Sen~\cite{DIMS}.
+
+\section{Distance layers and the cost of discarded walks}\label{sec:layers}
+
+Throughout, breadth-first searches in a \(C_{2k}\)-free host are taken to depth \(k\). Write \(L_i(x)\) for the vertices at distance \(i\) from the root \(x\), and \(s_i=|L_i(x)|\). A strip joins \(L_i(x)\) to \(L_{i+1}(x)\) for \(0\le i<k\). A \(\Theta\)-graph will mean a cycle of length at least \(2k\) together with one chord. In three classes \(U,Y,Z\) with edges only between successive classes, such a graph is \emph{well placed} if each of its vertices in \(Y\) has a neighbor in \(U\) outside it.
+
+We give the layer argument, including the path fact behind it, to make explicit which cycle length the breadth-first tree closes. The first lemma is the bipartite case of Verstra\"ete's chorded-cycle lemma~\cite[Lemma~2]{V}.
+
+\begin{lemma}\label{lem:period}
+Let \(F\) be a bipartite \(m_0\)-cycle with a chord. Color its vertices with two colors so that one bipartition class contains both colors. For every \(1\le h<m_0\), some simple path of length \(h\) has differently colored ends.
+\end{lemma}
+\begin{proof}
+Label the cycle by \(\mathbb Z/m_0\mathbb Z\) in cyclic order. If no such path exists at length \(h\), then the coloring \(\chi\) has period \(h\). Its least positive period \(m\) divides \(m_0\) and \(h\). The hypothesis on the colors gives \(m>2\), and \(m\le h\le m_0-m\).
+
+Let the chord join \(0\) to \(r\). If one of its two arcs has length at most \(m\), choose the labels so that \(2\le r\le m\). Since \(r-1\) is not a period, some \(j\in\{1-m,\ldots,0\}\) satisfies \(\chi(j)\ne\chi(j+h+r-1)\). Follow the cycle forward from \(j\) to \(0\), cross to \(r\), and continue forward to \(j+h+r-1\). This is a simple \(h\)-edge path because \(h+r-1<m_0\).
+
+It remains to consider two arcs of lengths greater than \(m\). Consider a path using the chord, with one tail on each of the two distinct open arcs. A tail of length zero is allowed. From such a path of length \(m\) one can extend by \(m\) edges at one end at a time, preserving both end colors, up to length \(m_0-m\). Indeed, each unused portion of an arc is accessible from its corresponding end. If both portions have fewer than \(m\) vertices, their total is at most \(2m-2\) and is congruent to \(m-1\) modulo \(m\), hence equals \(m-1\). Thus every initial path of this type must have equal end colors, since otherwise its extension to \(h\) would contradict the assumption.
+
+For \(1\le a<m\) take two such paths. The first starts at \(-a\), runs forward to \(0\), crosses the chord, and runs backward to \(r+a+1-m\). The second starts at \(m-a\), runs backward to \(0\), crosses, and runs forward to \(r+a-1\). Both have length \(m\), and their starting colors agree. By periodicity this gives \(\chi(r+a+1)=\chi(r+a-1)\). For \(a=0\) the same equality follows from the two paths starting with the chord and continuing \(m-1\) edges in either direction. The \(m\) equalities make \(2\) a period, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:geometry}
+Let \(1\le i<k\). Neither \(G[L_i]\) nor the strip \(L_i,L_{i+1}\) contains a bipartite \(\Theta\)-graph. In \(L_{i-1},L_i,L_{i+1}\) there is no well-placed \(\Theta\)-graph, even after either strip is thinned. In particular,
+\begin{equation}\label{eq:strip}
+ e(L_i,L_{i+1})\le d(s_i+s_{i+1}),\qquad e(G[L_i])\le2ds_i .
+\end{equation}
+The first inequality also holds at \(i=0\).
+\end{lemma}
+\begin{proof}
+In each case choose a bipartition class \(Y_F\) of the alleged \(\Theta\)-graph \(F\) inside \(L_i\). For a strip or a trilayer take all its vertices in \(L_i\). When \(F\) is inside a layer either class will do. Give each vertex of \(Y_F\) a parent outside \(F\), using well-placedness in the three-layer case. Join these parents towards the root along a fixed breadth-first tree. This gives a tree whose paths to \(Y_F\) meet \(F\) only at their endpoints, including when two leaves choose the same parent. The lowest common ancestor of \(Y_F\) has depth \(j<i\). Color the leaves in one occupied child branch red and every other vertex of \(F\) blue. Both colors occur in \(Y_F\). Lemma~\ref{lem:period} gives a path of even length \(2k-2i+2j\), between \(2\) and \(2k-2\), with ends of different colors. Both ends lie in \(Y_F\), in different branches. Their tree path adds \(2(i-j)\) edges, giving a simple \(C_{2k}\).
+
+In a bipartite graph of minimum degree \(k\), all neighbors of an end of a longest path lie on the path. Their distances from that end are distinct odd numbers, the largest at least \(2k-1\). Close the path at that neighbor and use an intermediate neighbor as a chord. Applied to every subgraph of a strip, this makes it \(d\)-degenerate, meaning that every nonempty subgraph has a vertex of degree at most \(d\). Successive deletion bounds its size by \(d\) times its order. A cut of \(G[L_i]\) contains at least half its edges (take a random bipartition), and the same degeneracy argument applies to this bipartite subgraph. The root strip is a star. This is the layer argument of Pikhurko~\cite[Claim~3.1]{P}, with the outside parents as in Bukh and Jiang~\cite[Lemma~10 in the revised text]{BJ}.
+\end{proof}
+
+Orient each nonroot strip from earlier to later in a degeneracy deletion order. A step away from the root, from \(y\) to \(z\), is permitted if the orientation is \(z\to y\). Every first step is permitted. Let \(P_x(z)\) denote the permitted parents, and let \(b_x(z)=|P_x(z)|\). We have \(b_x(z)\le d\), with \(b_x(z)=1\) at depth one. Each vertex loses at most \(d\) outward edges. A walk passes the \emph{two endpoint tests} if it is permitted from its start and its reversal is permitted from its end. Choices of the strip orders may be made independently for each root and strip.
+
+\begin{lemma}\label{lem:loss}
+Let \(G\) have order \(N\), maximum degree \(\Delta\ge1\), and minimum degree \(\delta\). The two endpoint tests discard at most \(K_kN\Delta^{k-1}\) ordered walks of length \(k\), where \(K_k=14d\sum_{i=1}^{k-1}d^{i-1}\). If \(\delta\ge14d\), then
+\begin{equation}\label{eq:degrees}
+ \Delta\le (2d)^{k-1}N/\delta^{k-1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+At the first failure after \(i\) steps, the walk goes back, stays in the layer, or uses a disallowed outward edge. Over \(L_i\) there are at most \(d s_{i-1}+6d s_i\le7d\Delta^i\) such incidences by \eqref{eq:strip}. With the terminal fixed the preceding permitted prefix has at most \(d^{i-1}\) choices, as its last step towards the root is forced when reversed. The remaining suffix costs at most \(\Delta^{k-i-1}\). Sum for \(1\le i<k\), over roots, and over both directions. The same order of loss holds if every contiguous subpath is also tested: for length \(j\) allow arbitrary steps outside the tested interval, at a cost of \(\Delta^{k-j}\).
+
+For \eqref{eq:degrees}, root the search at a vertex of degree \(\Delta\). Summing degrees on \(L_i\) and using \eqref{eq:strip} gives \(d s_{i+1}\ge(\delta-6d)s_i-ds_{i-1}\). Starting with \(s_1=\Delta\ge s_0\) gives \(s_{i+1}\ge(\delta/2d)s_i\) by induction. Now \(s_k\le N\).
+\end{proof}
+
+\paragraph{From walks to edges.}
+Write \(e=e(G)>0\). Start a simple random walk with law \(\pi(v)=\deg(v)/(2e)\). The probability of \(v_0,\ldots,v_k\) is the reciprocal of \(2e\prod_{i=1}^{k-1}\deg(v_i)\). Consequently its entropy satisfies
+\begin{equation}\label{eq:entropy}
+ H(X_0,\ldots,X_k)=\log(2e)+(k-1)\E_\pi\log\deg X
+ \ge \log N+k\log(2e/N).
+\end{equation}
+Convexity of \(x\log x\) over all vertices, including isolated ones with \(0\log0=0\), gives the inequality. Entropy is at most the logarithm of support size, by concavity of \(\log\). Thus the number of ordered walks is at least \((2e)^k/N^{k-1}\). The edgeless case follows directly.
+
+Suppose in every host a rule retains at most \(M>0\) walks per ordered pair and discards \(O_k(N\Delta^{k-\beta})\), with \(0<\beta\le1\). Take the \(k\)th root of the resulting walk bound and use its tangent at \(MN^2\). With \(C=M^{1/k}/2\) this gives
+\[
+ e\le C N^p+O_k(N^{1/k}\Delta^{k-\beta}).
+\]
+To pass to total order, maximize \(e(H)-C N^p-K N^{p-\beta/k}\) over induced subgraphs \(H\) of the original graph, where \(N=|V(H)|\). At a positive maximum, deleting any vertex shows
+\[
+ \delta(H)\ge C\{N^p-(N-1)^p\}\ge C N^{1/k}.
+\]
+The increment of the error penalty is nonnegative. For large \(N\), \eqref{eq:degrees} yields \(\Delta(H)=O_k(N^{1/k})\), independently of \(K\). The preceding walk estimate then contradicts positivity for sufficiently large \(K\). A further fixed increase of \(K\) covers bounded orders. We have proved
+\begin{equation}\label{eq:convert}
+ e(G)\le \tfrac12 M^{1/k} n^p+O_k(n^{p-\beta/k}).
+\end{equation}
+We shall also use the same maximization with other positive leading coefficients, proving the needed inequality directly on a positive maximizing subgraph. Das et al.~\cite{DIMS} use this device for hexagons.
+
+\section{Parent ranks and the square-root transfer}\label{sec:transfer}
+
+When a parent has many parents of its own, it belongs to the middle class of a dense three-layer configuration. We first show how the four directional degree bounds force an embedded \(\Theta\)-graph. Keeping the upper and lower middle-to-right degrees separate is essential: their ratio varies with the maximum degree of the host.
+
+\begin{lemma}[Trilayer embedding]\label{lem:embed}
+Let \(U,Y,Z\) be the classes of a nonempty trilayer, with edges only between successive classes. The minimum degrees in the directions \(U\to Y,\ Y\to U,\ Y\to Z,\ Z\to Y\) are at least \(A,B,h+k,D\), respectively. The degrees from \(Y\) to \(Z\) are at most \(Rh\). Suppose \(h>0,\ R\ge1\), that \(B\ge5,\ D\ge3\) are integers, and that
+\begin{equation}\label{eq:AB}
+ (B-4)D\ge2k-2,\qquad A\ge2k(RD)^{D-1}.
+\end{equation}
+Then the trilayer contains a well-placed \(\Theta\)-graph.
+\end{lemma}
+\begin{proof}
+We follow the path-extension construction of Bukh and Jiang~\cite[Lemma~9 in the revised text]{BJ}. We give the incidence count for general \(R\ge1\), including the first extension. Suppose that there is no well-placed \(\Theta\)-graph. A path is \emph{good} when every one of its vertices in \(Y\) has a neighbor in \(U\) outside the path. Starting with one vertex in \(U\), we shall grow a good path \(P\) with successive \(U\)-vertices at distance \(2D\) along it. In each full block the internal vertices alternate between \(Y\) and \(Z\), beginning and ending in \(Y\).
+
+Put \(t=\lceil B/2\rceil\ge3\). We use an observation about a vertex \(y\in Y\) on a path with this spacing, possibly with one incomplete block. Suppose at least \(t\) of its \(U\)-neighbors occur on one side of \(y\) along the path. List all neighbors on that side in order from farthest to nearest. If there are exactly \(t\), close a cycle from \(y\) through the farthest and use the edge to the second as chord. There is a closer neighbor, so the chord is a proper one, and at least \(B-t>0\) neighbors of \(y\) lie outside this cycle. If there are at least \(t+1\), close through the second farthest, use the third farthest as chord, and reserve the farthest as an outside neighbor. A fourth neighbor makes this chord proper. In both cases at least \(t-1\) full \(U\)-spacings lie between the closing neighbor and the nearest one. The cycle has length at least
+\[
+ 2D(t-1)+2\ \ge\ (B-4)D+2\ \ge\ 2k .
+\]
+Whenever the other middle vertices on this cycle have outside neighbors, we have a well-placed \(\Theta\)-graph. In particular, a fresh \(Y\)-vertex appended to a good path has fewer than \(t\) neighbors in its preceding \(U\)-vertices. It has an outside neighbor, and its addition preserves goodness.
+
+Fix a completed \(P\), with last vertex \(u\in U\). We build families of good extensions using only \(Y,Z\) after \(u\), keeping one path for each distinct terminal. Denote by \(q_i\) the number of middle terminals after \(2i+1\) steps. If \(u\) has \(k\) neighbors on \(P\), the farthest closes a cycle of length at least \(2k\), by parity, and an intermediate neighbor supplies a chord. Goodness supplies all outside neighbors. Hence \(q_0\ge A-k\). Likewise a middle terminal has fewer than \(k\) right neighbors on its path, since otherwise the same closing argument applies. Its degree to \(Z\) thus gives at least \(h\) fresh right choices.
+
+For \(1\le i\le D-1\), take all these choices from the \(q_{i-1}\) middle terminals and keep one representative for each distinct right terminal \(z\). The sum of \(\deg(z)\) over the resulting \(z\)'s is at least \(h q_{i-1}\): it counts all the incidences just used, including those belonging to different paths with the same right terminal. Appending \(z\) has not used an outside \(U\)-neighbor.
+
+Call an edge from \(z\) to a point of \(P\) distant if their distance on its representative path exceeds \(2k\). In the presence of a distant edge \(z\) has at most two neighbors on the whole path. Indeed, with at least three, the farthest neighbor closes a long cycle and an intermediate one is a chord. The distant neighbor and the immediate predecessor can both occur, as in Figure~\ref{fig:terminal}. In the absence of a distant edge, the new segment of length \(2i\) contains only \(i\) middle vertices. Thus, after excluding the new segment and all distant repetitions, the available fraction of the incidences at \(z\) is at least
+\[
+ g_i=1-\frac{\max\{i,2\}}{D},
+\]
+since \(\deg(z)\ge D\). There are at least \(g_i h q_{i-1}\) available incidences. Each middle target has at most \(Rh\) right neighbors. The targets which still lie on \(P\) belong to its common final \(2k\) positions, at most \(k\) of them middle vertices by parity. All other targets extend to fresh middle vertices and preserve goodness by the observation. We obtain
+\begin{equation}\label{eq:rec}
+ q_i\ge (g_i/R)q_{i-1}-k\qquad(1\le i\le D-1).
+\end{equation}
+
+The contribution of \(A\) to the last term is at least
+\[
+ \frac{A}{R^{D-1}}\prod_{i=1}^{D-1}g_i
+ \ \ge\ 2k(D-2)(D-2)! .
+\]
+For \(D\ge4\) this exceeds \(Dk\), an upper bound for the accumulated losses since all multipliers are at most one. For \(D=3\) both multipliers equal \(1/(3R)\), so the leading contribution is at least \(2k>13k/9\), while the losses are at most \(k(1+1/3+1/9)=13k/9\). In every case \(q_{D-1}>0\).
+
+Choose a final middle terminal and append one of its outside \(U\)-neighbors. This completes another \(2D\)-edge block. If the enlarged path fails to be good, let \(y\) be its \emph{last} middle vertex with no outside neighbor. All its \(U\)-neighbors now lie on the path, and at least \(t\) occur on one side. On the preceding side the cycle constructed in the observation lies entirely in the old path. Each other middle vertex of the cycle has its old witness outside that cycle, even if the witness is the just-appended vertex. On the succeeding side every other middle vertex of the cycle comes after \(y\), so has a witness outside the enlarged path. The observation gives a well-placed \(\Theta\)-graph in either case. The new path is therefore good. Iteration produces arbitrarily long simple paths in a finite graph, a contradiction.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=.78cm,every node/.style={font=\small}]
+  \coordinate (a) at (0,0); \coordinate (b) at (2.2,0);
+  \coordinate (c) at (4.4,0); \coordinate (p) at (5.6,0);
+  \coordinate (z) at (6.8,0);
+  \draw[densely dotted,thick] (a)--node[below=2pt]{11 edges}(b)--node[below=2pt]{12 edges}(c);
+  \draw (c)--(p)--(z);
+  \draw[dashed] (a) to[out=25,in=155] node[above]{distant edge} (z);
+  \foreach \v/\lab in {a/y_0,b/u_1,c/u_2,p/y_1,z/z}{
+    \fill (\v) circle (1.7pt) node[below=2pt] {\(\lab\)};}
+  \foreach \yy in {-.73,-.24,.24,.73}{
+    \draw (z)--(7.9,\yy); \fill (7.9,\yy) circle (1.5pt);}
+  \node[right,align=left] at (8.05,0) {fresh middle\\vertices};
+\end{tikzpicture}
+\caption{A local path configuration at \(k=7\) and \(D=B=6\). The dotted portions are subpaths of the indicated lengths. The edge \(zy_0\) closes a chordless cycle, while \(zy_1\) is the predecessor edge. Of the six incidences at \(z\), four lead to fresh targets.}\label{fig:terminal}
+\end{figure}
+
+\begin{lemma}[Parent ranks]\label{lem:ranks}
+For each root \(x\) there are subsets \(P_x^*(z)\subseteq P_x(z)\) with the following property at depths \(2\le\ell\le k\). List their elements \(y_1,\ldots,y_m\) in decreasing order of the \emph{original} labels \(b_x(y)\), allowing ties. Then
+\begin{equation}\label{eq:ranks}
+ b_x(y_j)\le u_j,\qquad
+ u_j=\min\{d,\,4+\lfloor(2k-3)/j\rfloor\}.
+\end{equation}
+Across all roots, the resulting endpoint tests discard \(O_k(N\Delta^{k-1/d})\) ordered \(k\)-walks.
+\end{lemma}
+\begin{proof}
+Fix \(1\le i<k\), set \(U=L_{i-1}\), \(Z=L_{i+1}\), and, for one integer threshold \(5\le B\le d\), set \(Y=\{y\in L_i:b_x(y)\ge B\}\). Start with the original permitted edges of both strips on these classes. Define
+\[
+ D=\left\lceil\frac{2k-2}{B-4}\right\rceil.
+\]
+The aim is to leave fewer than \(D\) parents in \(Y\) at each \(z\). When \(D>d\) this is automatic. Otherwise \(B\ge6\) and \(3\le D\le d\), since \(B-4<d\). Put
+\[
+ \beta=1/d,\qquad h=\lceil\Delta^{1-\beta}\rceil,\qquad
+ R=\Delta/h,\qquad A=\lceil2k(RD)^{D-1}\rceil.
+\]
+Here \(1\le h\le\Delta\), \(R\ge1\), and \(A=O_k(\Delta^{1-\beta})\) since \(R\le\Delta^\beta\) and \(D\le d\). The upper bound \(Rh\) holds on the right degrees of \(Y\).
+
+Repeatedly delete a vertex violating one of the four minima \(A,B,h+k,D\). A nonempty remainder would give a well-placed \(\Theta\)-graph by Lemma~\ref{lem:embed}, contradicting Lemma~\ref{lem:geometry}. Classify each original \(yz\)-edge by its first deleted endpoint. When \(z\) goes first, leave its edges to the then present middle vertices unmarked: there are fewer than \(D\). When \(y\) goes first, mark all its edges to the remaining right vertices. If its right degree caused deletion, this costs at most \((h+k)|Y|\) marks in all. If its left degree caused deletion, at least one of its original left incidences was lost at a previous deletion of a left vertex. Charge \(y\) to one such incidence. Distinct \(y\)'s use distinct incidences, and fewer than \(A\) were lost at each left deletion. The latter charges cost at most \(\Delta A|U|\) marks. Altogether there are at most
+\[
+ (h+k)|Y|+\Delta A|U|=O_k(\Delta^{\,i+1-\beta})
+\]
+marks, because \(|Y|\le\Delta^i\) and \(|U|\le\Delta^{i-1}\).
+
+Run every threshold on the original two strips, holding all \(b_x\) fixed, and remove the union of the marks from the right strip. For a surviving parent of rank \(j\) and label \(c\ge5\), the threshold \(B=c\) gives \(j<\lceil(2k-2)/(c-4)\rceil\), also when that threshold was automatic. Thus \(j(c-4)\le2k-3\), proving \eqref{eq:ranks}. Labels at most four already satisfy it. Each marked edge has at most \(d^{i-1}\) original permitted prefixes and \(\Delta^{k-i-1}\) unrestricted suffixes. Sum over roots, levels, thresholds and the reversed walks, adding the original loss from Lemma~\ref{lem:loss}.
+\end{proof}
+
+\paragraph{Iteration of the ranks.}
+On functions of \(1,\ldots,d\) let
+\[
+ (Tf)(t)=\sum_{j=1}^{t}f(u_j),\qquad
+ F_2(t)=t,\qquad F_{\ell+1}=TF_\ell .
+\]
+Set \(F_\ell(0)=0\), \(U_1=1\), and \(U_\ell=F_\ell(d)\) for \(\ell\ge2\). A surviving \(\ell\)-step path from a fixed root to a fixed \(z\) at depth \(\ell\ge2\) has at most \(F_\ell(b_x(z))\) possibilities. At depth two this counts the parents. Inductively sum over the surviving parents in rank order. Their number is at most \(b_x(z)\), and all the \(F_\ell\) are nondecreasing, so \eqref{eq:ranks} gives the assertion.
+
+\begin{proof}[Proof of Theorem~\ref{thA}]
+For \(w(t)=\sqrt t\) put \(L=\max_t(Tw)(t)/w(t)\). We have \(\sqrt d\le L\le d\), because \(u_1=d\) and \(u_j\le d\). Positivity of \(T\) and \(F_2(t)\le\sqrt d\,w(t)\) give \(U_\ell\le dL^{\ell-2}\). In particular, even a single rooted test retains at most \(L^k\) paths per ordered pair. The decreasing summand has the integral majorant
+\begin{align*}
+ \frac{1}{\sqrt t}\sum_{j=1}^t\sqrt{u_j}
+ &\le \frac{1}{\sqrt t}\int_0^t\sqrt{4+2k/x}\,dx
+ =\int_0^1\sqrt{4t+2k/y}\,dy\\
+ &\le \sqrt{k}\int_0^1\sqrt{4+2/y}\,dy
+ =\sqrt{k}\,(\sqrt6+\arsinh\sqrt2).
+\end{align*}
+For the last equality put \(y=z^2\) and integrate \(2\sqrt{4z^2+2}\) from zero to one. Using \(M=L^k\) and \(\beta=1/(k-1)\) in \eqref{eq:convert} proves \eqref{eq:main}.
+\end{proof}
+
+\section{Multiplicity at two fixed endpoints}\label{sec:local}
+
+If a path survives from \(a\) to \(b\), their distance is \(k\). Its vertex at position \(i\) belongs to \(L_i(a)\cap L_{k-i}(b)\). Form the directed layered graph of the selected arcs from \(a\) towards \(b\), keeping arcs on at least one surviving path. Every directed \(a,b\)-path in this graph satisfies the same endpoint tests, including after the fixed deletions of Lemma~\ref{lem:ranks}. Thus one can concatenate portions of paths at any common vertex. Two internally disjoint paths would form a \(C_{2k}\).
+
+In fact, some one internal vertex lies on \emph{every} directed \(a,b\)-path. To see the elementary cut argument, split every internal vertex into an entrance and exit with a connecting arc of capacity one, and give the other arcs capacity two. Send one unit along one path. A residual augmenting path would give an integral two-unit flow and hence two internally disjoint paths. Without one, the set reachable from \(a\) by residual arcs has a cut of capacity one: all outgoing arcs are full, all incoming arcs carry zero, and the net flow is one. Its unique outgoing arc is a split vertex. This proves the assertion for every nonempty family. Further tests at other roots only reduce its size.
+
+\begin{lemma}\label{lem:abstract}
+Take \(k-1\) disjoint internal layers between two endpoints. Each consecutive internal strip has maximum degree at most \(d\), with at most \(d\) vertices available at each end. For \(k\ge 2\) and \(d\ge1\), a family of paths any two of which agree in an internal position has maximum size \(d^{k-2}\).
+\end{lemma}
+\begin{proof}
+Color the edges of each internal strip properly with \(d\) colors. For completeness, enlarge its two parts to equal size and pair missing degree incidences to make a \(d\)-regular bipartite multigraph. For a set \(S\) in one part, \(d|S|\le d|N(S)|\), so Hall's matching criterion supplies a perfect matching. Removing one such matching at a time gives the coloring. A path has a string of \(k-2\) internal edge colors. Given the vertex at any internal position, this string determines the path in both directions. Hence paths in an intersecting family have distinct strings. For equality take one singleton internal layer, give all other internal layers size \(d\), and make all consecutive strips complete. Every choice of the remaining \(k-2\) coordinates is possible.
+\end{proof}
+
+The two endpoint rules give exactly the two degree bounds needed here, since opposite roots bound predecessors and successors. For the original tests, \eqref{eq:convert} gives \(\gamma_k\le d^{1-2/k}/2\) with linear additive error. In an ordinary host there is also a restriction inside three consecutive steps.
+
+\begin{lemma}\label{lem:three}
+In the directed graph for two fixed endpoints, at most \(d(d-1)\) paths traverse a specified three-step interval with its ends fixed.
+\end{lemma}
+\begin{proof}
+Write \(X,Y\) for the possible first and second interior vertices. Each set has size at most \(d\), and the number of paths equals \(e(X,Y)\). More than \(d(d-1)\) edges requires that both sets have size \(d\) and fewer than \(d\) edges are missing. Of \(d\) disjoint perfect matchings in \(K_{d,d}\) at least one survives. Write its edges as \(x_i y_i\). In a uniform ordering of the \(d\) indices, a missing cross edge \(y_i x_j\) spoils one successive transition with probability \(1/d\). The expected number of spoiled transitions is less than one. Choose an order with none, split it into two nonempty runs, and in each run use the matching and successive transition edges to go from its first \(x\) to its last \(y\). Joining both runs to the two specified ends forms a cycle on \(2d+2=2k\) vertices. This contradiction proves the bound, which a complete \((d-1)\)-by-\(d\) inner strip attains.
+\end{proof}
+
+An interval of length \(j\) with fixed ends has at most \(d^{j-1}\) paths. For \(j\ge3\) fix the first \(j-3\) steps and use Lemma~\ref{lem:three} to reduce this to \(d^{j-2}(d-1)\). At a common cut vertex at least one of the two pieces has length three or more when \(k\ge5\). Hence the original tests give multiplicity at most \(d^{k-3}(d-1)\), in particular 48 and 500 at \(k=5,6\).
+
+For illustrative sharp examples, join all consecutive layers of widths \(1,3,1,3,1\) for \(k=4\), or \(1,4,1,3,4,1\) for \(k=5\). Each cycle lies in a block on one side of the singleton junction, where one bipartition class has fewer than \(k\) vertices. The path counts are nine and 48. From either endpoint the far class of each strip can be deleted first, permitting every path. This proves the sharp host claims of Theorem~\ref{thC}.
+
+\paragraph{Finite multiplicities.}
+At a common cut at depth \(j\), counting from the two ends after threshold deletion bounds the multiplicity by \(U_jU_{k-j}\). If both lengths are at least two this is at most \(d^2L^{k-4}\). At an end cut it is at most \(dL^{k-3}\le d^2L^{k-4}\). For a sharper finite calculation, fix the full graph for the two endpoints before counting shorter prefixes. It then has both degree bounds on every subinterval. Use \(F_2(t)=t\) and replace the recursion, for \(\ell\ge3\), by
+\begin{equation}\label{eq:finite}
+ F_\ell(t)=\min\{(TF_{\ell-1})(t),\,d^{\ell-2}(d-1)\},\qquad
+ M_{\rm tr}=\max_{1\le j<k}U_jU_{k-j}.
+\end{equation}
+The new functions are still nondecreasing. For \(k=7\) the products \(U_jU_{7-j}\), in increasing order of \(j\), are
+\[
+ 6150,\quad6300,\quad5400,\quad5400,\quad6300,\quad6150 .
+\]
+For \(k=8\) the maximum is \(83664\). These evaluations give the remaining inequalities of Theorem~\ref{thC} by \eqref{eq:convert}. Table~\ref{tab:finite} separates the different multiplicities.
+
+\begin{table}[htbp]
+\centering
+\caption{Path multiplicities. The host interval uses the original endpoint tests. The last column is an upper bound after threshold deletion.}\label{tab:finite}
+\begin{tabular}{rrrr}
+\toprule
+\(k\)& Abstract maximum & Host interval & Refined bound\\
+\midrule
+4&9& \(9\) &9\\
+5&64& \(48\)&48\\
+6&625& \(400\)--\(500\)&500\\
+7&7776& \(4320\)--\(6480\)&6300\\
+8&117649& \(60025\)--\(100842\)&83664\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The lower examples for \(k=6,7,8\) have successive widths
+\((1,5,4,1,5,4,1)\), \((1,6,5,1,6,4,6,1)\) and \((1,7,5,7,1,7,5,7,1)\). Each has the same separating singleton and the same small-side reason for excluding \(C_{2k}\). All these witnesses also survive simultaneous tests on every monotone subinterval. For a root in layer \(j\), vertices in another layer \(i\) have distance \(|i-j|\), and other members of layer \(j\) have distance two. In the strip between distances one and two, delete the vertices of layers \(j\pm2\) first, then the distance-one vertices, then the remaining layer-mates of the root. Their residual degrees are bounded by \(d,d-1,0\), respectively. In later strips the far vertices can be deleted first.
+
+\paragraph{Limits of pointwise counting.}
+For large \(k\) let \(\ell=\lceil\log k\rceil\), \(q=\lfloor d/\ell\rfloor\). Divide a length-\(k\) chain into \(r=\lceil k/\ell\rceil\) segments of length at most \(\ell\) with singleton endpoints and junctions. Give each other layer width \(q\) and fill consecutive strips. Each segment has fewer than \(2k\) vertices, and no cycle crosses a junction. The same orientations allow \(q^{k-r}\) paths, whose \(k\)th root is asymptotic to \(k/(\mathrm e\log k)\). Thus ordinary endpoint tests alone cannot give the order in Theorem~\ref{thA}. With the rank condition imposed, join \(\lfloor k/2\rfloor\) copies of \(K_{2,d}\) end to end at their two-vertex sides, adding a final edge for odd \(k\). In each orientation from an endpoint, a layer of large parent count alternates with a layer of unit parent count. At each active threshold a right vertex has at most one high-label parent, so it may be deleted first. All \(d^{\lfloor k/2\rfloor}\) paths survive. Their \(k\)th root is asymptotic to \(\sqrt{k}\), even though this example gives no corresponding lower bound on edge density.
+
+\section{The octagon and the mass of saturated pairs}\label{sec:eight}
+
+Here \(k=4\), \(d=3\), and the tests use the original permitted parents. Write a path as \(a,l,m,r,b\), and call the ordered pair \((a,b)\) \emph{saturated} if it retains nine paths.
+
+\begin{lemma}\label{lem:gap}
+An unsaturated pair retains at most six paths. For a saturated pair there is one midpoint \(m\), a triple \(T=P_a(m)\) of possible first interior vertices, and a triple \(S=P_b(m)\) of possible last interior vertices. All nine choices in \(T\times S\) occur. Every four-edge walk between \(a\) and \(b\) in the host passes through \(m\).
+\end{lemma}
+\begin{proof}
+A common cut at the first or third interior position leaves a three-step interval, with at most six paths by Lemma~\ref{lem:three}. At a middle cut all left and right choices can be combined. The count is a product of two integers at most three, hence is at most six or exactly nine. In the latter case all permitted parents from both ends occur. Any ambient four-walk is geodesic because \(\dist(a,b)=4\). If its midpoint differs from \(m\), select an \(l\) and an \(r\) different from its vertices in those positions. The two paths are internally disjoint, since different positions are in different distance layers. They give a \(C_8\).
+\end{proof}
+
+Call a triple \(T\) \emph{abundant} when its common neighborhood \(N(T)\) has at least eight vertices. For every abundant \(T\), prescribe \(a\to l\) on each edge with \(a\in N(T)\) and \(l\in T\). When a saturated pair has an abundant first triple, this prescription applies twice, using \(a\) and \(m\) as common neighbors of \(T\) (Figure~\ref{fig:wedge}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.3cm,y=.69cm,every node/.style={font=\small}]
+  \coordinate (a) at (0,0); \coordinate (m) at (3,0); \coordinate (b) at (6,0);
+  \foreach \v in {a,m,b}{\fill (\v) circle (1.7pt) node[below=2pt] {\(\v\)};}
+  \foreach \yy in {-1,0,1}{
+    \draw[->,>=stealth,shorten >=1.9pt] (a)--(1.5,\yy);
+    \draw[->,>=stealth,shorten >=1.9pt] (m)--(1.5,\yy);
+    \draw (m)--(4.5,\yy)--(b);
+    \fill (1.5,\yy) circle (1.6pt); \fill (4.5,\yy) circle (1.6pt);}
+  \node[above] at (1.5,1.08) {\(T\)};
+  \node[above] at (4.5,1.08) {\(S\)};
+\end{tikzpicture}
+\caption{The nine choices for a saturated pair are \(T\times S\). The arrows show the two directions prescribed at each \(l\in T\) when \(T\) is abundant.}\label{fig:wedge}
+\end{figure}
+
+\begin{lemma}\label{lem:roles}
+The prescriptions give a partial orientation of \(G\). At a fixed \(a\), at most \(3\deg(a)\) different triples occur as \(P_a(m)\) for \(m\in L_2(a)\). At most \(63\deg(a)\) permitted two-edge prefixes \(a,l,m\) have \(P_a(m)\) a nonabundant triple.
+\end{lemma}
+\begin{proof}
+Suppose \(T=\{l,u,v\}\) and \(J=\{a,p,q\}\) prescribe opposite directions on \(al\). If one of \(p,q\), say \(p\), lies outside \(T\), take the two paths
+\[
+ l-x-u-y-v-a,\qquad a-z-p-l ,
+\]
+using \(x,y\in N(T)\) and \(z\in N(J)\). Choose them successively outside the five fixed vertices and the preceding choices. Even at the last choice at most seven vertices are excluded. These paths give an octagon. Otherwise \(\{p,q\}=\{u,v\}\). Between consecutive vertices of the cyclic list \(l,u,a,v\) insert distinct common neighbors, avoiding the four listed vertices. Each consecutive pair belongs to \(T\) or \(J\), so eight choices again suffice.
+
+Form the simple 3-uniform hypergraph of distinct triples \(P_a(m)\) on \(N(a)\), taking one representative \(m\) for each triple. In a subhypergraph of minimum degree four we can greedily find four distinct vertices along three successive distinct hyperedges. At any step at most two incident edges have been used, and at most one triple is contained in the at most three already visited vertices. Alternating the four vertices with the three distinct representatives and closing through \(a\) gives an octagon. Deleting a vertex of degree at most three repeatedly therefore bounds the number of distinct triples by \(3\deg(a)\). For a nonabundant triple there are at most seven choices of \(m\) and three choices of \(l\).
+\end{proof}
+
+Discard all walks that fail either endpoint test and all remaining walks in saturated pairs with nonabundant first triple. The number discarded is
+\(D_0=O(N\Delta^3)\) by Lemmas~\ref{lem:loss} and~\ref{lem:roles}, since each exceptional prefix allows at most \(\Delta^2\) suffixes. Let \(r\) be the stationary probability of a remaining saturated walk. Its first edge has a prescribed direction and each directed edge has stationary first-step probability \(1/(2e)\). Hence \(r\le1/2\).
+
+Give weight \(w=2/3\) to each remaining saturated walk, and weight one to all other walks, including those discarded. For a given pair the retained walks have total weight at most six. Denoting the sum of weights over all ordered four-walks by \(Z\), we have \(Z\le6N^2+D_0\). Write \(d_i=\deg(X_i)\). The walk formula gives \(\E[w d_1d_2d_3]=Z/(2e)\) and \(\E[1/d_i]\le N/(2e)\). Apply H\"older's inequality to \((w d_1d_2d_3)^{1/4}\) and the three variables \(d_i^{-1/4}\). With \(s=1-(2/3)^{1/4}\), this yields
+\begin{equation}\label{eq:holder}
+ 2e(1-sr)=2e\,\E[w^{1/4}]
+ \le N^{3/4} Z^{1/4}\le N^{3/4}(6N^2+D_0)^{1/4}.
+\end{equation}
+On a positive maximizing subgraph as in Section~\ref{sec:layers} for any fixed positive target coefficient and linear error penalty, \(\delta=\Omega(N^{1/4})\) and \(\Delta=O(N^{1/4})\). Thus \(D_0=O(N^{7/4})\) and the last expression is \(6^{1/4}N^{5/4}+O(N)\).
+
+\begin{proof}[Proof of Theorem~\ref{thB}]
+First take the target \(B_8\) in a bipartite host. Write \(A,B\) for the parts of a maximizing subgraph, of sizes \(a,b\). Since each part has at least \(e/\Delta\) vertices, \(a,b=\Omega(N)\). The stationary starting side is uniform on the two parts. Let \(r_A,r_B\) be the conditional remaining saturated masses, so \(r_A+r_B=2r\le1\). Starting in \(A\), replace \(2e\) by \(e\) in the walk formula. The three conditional reciprocal-degree moments are at most \(b/e,a/e,b/e\), since each marginal is degree-biased on its side. All endpoints are in \(A\), giving conditional weight sum at most \(6a^2+D_0\). The calculation of \eqref{eq:holder} now gives
+\[
+ e(1-sr_A)\le\bigl[(6a^2+D_0)ab^2\bigr]^{1/4}
+ \le6^{1/4}a^{3/4}b^{1/2}+O(N).
+\]
+Add the corresponding inequality from \(B\). The left side is at least \(e(2-s)\), and \(\sqrt{ab}(a^{1/4}+b^{1/4})\le2^{-1/4}N^{5/4}\) by the arithmetic-geometric mean inequality and concavity. This gives \(B_8=3^{1/4}/(2-s)\), with the linear error on all bipartite hosts by maximization.
+
+Let \(b(G)\) be the number of edges in a maximum cut of an arbitrary host. Complete the partial orientation in any way. On a remaining saturated walk \(a,l,m,r',b'\), both \(a\to l\) and \(m\to l\) are prescribed. Given \(X_1=v\), the preceding and following vertices of a stationary walk are independent uniform neighbors. Write \(i_v,o_v\) for the in- and out-degrees. Omitting isolated vertices in the ratios gives
+\[
+ r\le \frac1{2e}\sum_v\frac{i_v^2}{i_v+o_v}
+ =\frac12-\frac1{2e}\sum_v\frac{i_vo_v}{i_v+o_v}
+ \le \frac12-\frac1{4e}\sum_v\min(i_v,o_v).
+\]
+The net outflow from \(I=\{v:o_v>i_v\}\) is at most \(b(G)\). Thus
+\begin{equation}\label{eq:cut}
+ \sum_v\min(i_v,o_v)=e-\sum_{v\in I}(o_v-i_v)\ge e-b(G),
+ \qquad r\le\frac14+\frac{b(G)}{4e}.
+\end{equation}
+This cut estimate is also used in the hexagon calculation of Das et al.~\cite{DIMS}. Here it applies because both edges at the first interior vertex point into it.
+
+Finally take target \(C_8^*\) in a general host. Its maximum cut is a bipartite \(C_8\)-free graph on the same vertices, so the first part applies. Substitution of \eqref{eq:cut} in \eqref{eq:holder} gives
+\[
+ (4-s)e\le 2\,6^{1/4}N^{5/4}+s b(G)+O(N)
+ \le(2\,6^{1/4}+sB_8)N^{5/4}+O(N)
+\]
+on a positive maximizing subgraph. Taking the linear error penalty large enough proves the result.
+\end{proof}
+
+The stationary mass also controls the count of uniformly sampled endpoint pairs. Since the orientation may change upon deleting vertices, this passage requires separate endpoint tests in the two graphs.
+
+\begin{prop}\label{prop:pairs}
+Fix \(c>0\). In every \(n\)-vertex \(C_8\)-free graph with at least \(c n^{5/4}\) edges, for every choice of the original endpoint tests at least
+\[
+ \bigl(3c^4/256-o_c(1)\bigr)n^2
+\]
+ordered pairs are unsaturated. Equivalently, the saturated fraction is at most \(1-3c^4/256+o_c(1)\).
+\end{prop}
+\begin{proof}
+Fix the tests in \(G\), put \(t=3c/4\), and delete vertices of degree less than \(t n^{1/4}\) until none remains. The resulting graph \(H\) has \(e_H\ge(c-t)n^{5/4}\), \(\delta_H\ge t n^{1/4}\), and \(\Delta_H=O_c(n^{1/4})\) by \eqref{eq:degrees}. Also \(e(G)=O(n^{5/4})\) by the pointwise bound nine.
+
+For an originally saturated pair, every \(H\)-walk joining it passes through its original midpoint \(m\). Fix its start \(a\). If \(s_m=|N_G(a)\cap N_G(m)|=3\), each such walk uses the original triple for its first two steps. Nonabundant triples cost \(O(e(G)\Delta_H^2)\) walks over all starts, by Lemma~\ref{lem:roles}. For \(s_m>3\), at least \(s_m-3\) outward incidences of \(N_G(a)\) were disallowed in the original strip. There are at most \(3\deg_G(a)\) such disallowed incidences in total. As \(s_m\le4(s_m-3)\) for \(s_m\ge4\), the sum of these higher codegrees over \(m\in L_2(a)\) is at most \(12\deg_G(a)\). They cost another \(O(e(G)\Delta_H^2)\) walks. Outside these exceptions, the first edge points in the original prescribed direction, an event of stationary probability at most \(1/2\) in \(H\) as well.
+
+There are \(O_c(n^{7/4})\) exceptions, each of stationary mass at most \(1/(2e_H\delta_H^3)=O_c(n^{-2})\). Fresh endpoint tests in \(H\) discard another \(O(n\Delta_H^3)=O_c(n^{7/4})\) walks. Thus with probability at least \(1/2-o_c(1)\) the endpoints are originally unsaturated and the walk passes the fresh tests. Every ordered pair has at most nine fresh retained walks. Dividing by \(9/(2e_H\delta_H^3)\) gives at least
+\[
+ \bigl((c-t)t^3/9-o_c(1)\bigr)n^2
+ =\bigl(3c^4/256-o_c(1)\bigr)n^2
+\]
+distinct originally unsaturated pairs.
+\end{proof}
+
+\section{Bipartite graphs and the sizes of the two parts}\label{sec:parts}
+
+Suppose a rule retains at most \(M\) walks per ordered pair and loses \(O_k(N\Delta^{k-\beta})\), as in \eqref{eq:convert}. A stationary walk in a bipartite host starts on either side with probability \(1/2\). For a subgraph with parts \(A,B\) of sizes \(a',b'\), define \(P_S\) to be the size of the \emph{full Cartesian product} of candidate ordered endpoint pairs permitted by starting side \(S\) and the parity of \(k\). For odd \(k\) these products are \(A\times B,B\times A\), so \(P_A=P_B=a'b'\). For even \(k\) they are \(A\times A,B\times B\), so \(P_A=(a')^2\), \(P_B=(b')^2\). These counts include pairs of zero walk probability. In both cases \(P_AP_B=(a'b')^2\).
+
+In a positive maximizing subgraph with target \(C=(M/2)^{1/k}/2\) and penalty \(KN^{p-\beta/k}\), both parts have order \(\Omega_k(N)\) by \eqref{eq:degrees}. There are at most \(D_0=O_k(N^{2-\beta/k})\) discarded walks, and at most \(MP_S+D_0\) walks starting on \(S\). Average their log support sizes over the two starting sides to get
+\[
+ H(X_0,\ldots,X_k)
+ \le \log2+\tfrac12\log\big[(MP_A+D_0)(MP_B+D_0)\big]
+ \le \log(2Ma'b')+O_k(N^{-\beta/k}).
+\]
+Now \(2a'b'\le N^2/2\). Combining with \eqref{eq:entropy} and maximizing proves the total-order bound
+\begin{equation}\label{eq:bip}
+ e(G)\le\tfrac12(M/2)^{1/k}n^p+O_k(n^{p-\beta/k}).
+\end{equation}
+Thus every pointwise coefficient gains a factor \(2^{-1/k}\). The sharper octagon coefficient uses the oriented weight in Theorem~\ref{thB}.
+
+For original parts of sizes \(a,b\) let
+\(\eta=\beta/\{k[(k-\beta)(k-1)+k+2]\}\). Then
+\begin{equation}\label{eq:parts}
+ e(G)\le M^{1/k}
+ \begin{cases}
+ (ab)^{(k+1)/(2k)}, & k\text{ odd},\\
+ \min(a,b)^{1/2+1/k}\max(a,b)^{1/2}, & k\text{ even}
+ \end{cases}
+ \ +O_k(n^{p-\eta}).
+\end{equation}
+The exponents in the individual parts are those of Naor and Verstra\"ete~\cite[Corollary~2]{NV}, whose additive term is linear in \(a+b\). To prove \eqref{eq:parts}, peel at \(n^{1/k-\eta}\), losing at most \(n^{p-\eta}\) edges. If the resulting graph \(H\) is nonempty then, for large \(n\),
+\(\delta\ge n^{1/k-\eta}\) and \(\Delta=O_k(n^{1/k+(k-1)\eta})\) by \eqref{eq:degrees}. A discarded walk has probability at most \(1/(2e_H\delta^{k-1})\). Since \(2e_H\ge N\delta\), their total mass is
+\[
+ q=O_k(\Delta^{k-\beta}/\delta^k)=O_k(n^{-2\eta}).
+\]
+Conditioning on the starting side can at most double this mass. Given that side and both endpoints, the entropy of the interiors is bounded above by \(\log M+O_k(n^{-\eta})\): split off the discard indicator and bound the additional cost by its binary entropy plus \((k-1)\log N\) times the conditional discard probability.
+
+On a visited side of size \(s'\) the degree-biased marginal has expected log degree at least \(\log(e_H/s')\), by convexity of \(x\log x\). The conditional path entropy is \(\log e_H+\sum_{i=1}^{k-1}\E[\log\deg(X_i)\mid S]\). For \(k=2h\), starting in \(A\) gives \(h-1\) internal visits to \(A\), \(h\) to \(B\), and \(P_A=(a')^2\). Comparing upper and lower entropies gives \(e_H^k\le M(a')^{h+1}(b')^h\exp(O_k(n^{-\eta}))\). Interchange the parts and take the smaller bound. For \(k=2h+1\), the internal visit counts are \(h,h\) and \(P_A=a'b'\), giving \(e_H^k\le M(a'b')^{h+1}\exp(O_k(n^{-\eta}))\). Restore the deleted edges and use \(a'\le a,\ b'\le b\). This proves \eqref{eq:parts}.
+
+For the octagon the same argument gives
+\[
+ e(G)\le54^{1/8}(ab)^{5/8}+O(n^{37/30}).
+\]
+Indeed \(\eta=1/60\). Under the unconditioned stationary walk the successful interiors have capacities six or nine at their endpoints, with the excess log capacity occurring on remaining saturated walks of mass at most \(1/2\). Split off the discard indicator as above. The conditional interior entropy given the ends is at most \(\log6+\tfrac12\log(3/2)+O(n^{-1/60})\). The endpoint entropy is at most \(\log(2a'b')\) by the product identity. The full path entropy is at least \(\log(2e_H)+3\log(e_H/\sqrt{a'b'})\) from the side marginals. Comparing and restoring the peeled edges gives the stated coefficient and error.
+
+\section{Finite evaluations and verification}\label{sec:checks}
+
+Table~\ref{tab:coef} gives selected numerical values of the upper coefficients. The small-order values come from the integer recursion \eqref{eq:finite} and Theorem~\ref{thB}. For \(k=10000\) use the positive integer vector \(w=T^{32}\one\). Define
+\[
+ \rho=\max_{1\le t\le d}\frac{(Tw)(t)}{w(t)},\qquad
+ C=w(d)\max_{1\le t\le d}\frac{t}{w(t)} .
+\]
+Then \(U_j\le C\rho^{j-2}\) for \(j\ge2\). Integer comparisons give \(C=9999\) and \(\rho=271.387455175\ldots\). Since \(C\ge d\ge\rho\), every cut product is bounded by \(C^2\rho^{k-4}\).
+
+\begin{table}[htbp]
+\centering
+\caption{Upper coefficients of \(n^{1+1/k}\), rounded to the nearest four decimals. Both columns use total order.}\label{tab:coef}
+\small
+\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+\(k\)&4&5&6&7&8&10&20&100&10000\\
+\midrule
+General &0.8189&1.0845&1.4086&1.7447&2.0620&2.5983&4.6058&12.4094&135.6395\\
+Bipartite &0.6914&0.9441&1.2550&1.5803&1.8909&2.4243&4.4489&12.3236&135.6301\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The accompanying programs reproduce the finite evaluations. They check the terminal recurrence in exact arithmetic for \(3\le D\le64\) at five ratios, all near-complete three-step masks with fewer than \(d\) deleted edges for \(2\le d\le5\), and all \(4096\) labelled \(3\)-by-\(2\)-by-\(3\) trilayers at three peeling thresholds. The integral in the proof of Theorem~\ref{thA} also has a rational series enclosure. The infinite embedding, rank, and transfer inequalities are proved in Section~\ref{sec:transfer}.
+
+The graph enumeration covers all labelled graphs on at most six vertices for each \(4\le k\le8\), the specified cycle-sized bipartite families, and the sharp local examples. Its endpoint capacities and squared moment comparisons use exact integers. Its directed and incoming-wedge mass comparisons use \texttt{long double} with absolute tolerance \(10^{-12}\).
+
+For an exact rational check, join \(K_{8,3},K_{9,3},K_{3,3},K_{2,5}\) at one common vertex in their first parts. The raw four-walk test classifies pairs at distance four having one midpoint and at least three common neighbors on each side of that midpoint. Its directed proxy counts the full walks for which the \emph{entire} first common neighborhood is an abundant triple. This gives mass \(121/6272\). The endpoint-oriented calculation instead explicitly filters each walk at both roots, groups the survivors by ordered pair, and counts walks in nine-path groups with abundant first triple. Giving eligible far vertices priority in every deletion order gives 206 saturated pairs and remaining mass \(223/13440\). Giving near vertices priority gives 40 and \(1/392\). Ties within a side use vertex order as specified in the companion program. The stationary path probabilities, directed-edge marginals, and weighted and wedge comparisons on the raw classes are also checked with rational arithmetic over eleven host/subgraph examples.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, posed the problem, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{9}
+\bibitem{BS}
+J.~A. Bondy and M. Simonovits,
+\doi{10.1016/0095-8956(74)90052-5}{Cycles of even length in graphs}.
+\emph{J. Combin. Theory Ser.~B} \textbf{16} (1974), no.~2, 97--105.
+
+\bibitem{BJ}
+B. Bukh and Z. Jiang,
+\doi{10.1017/S0963548316000134}{A bound on the number of edges in graphs without an even cycle}.
+\emph{Combin. Probab. Comput.} \textbf{26} (2017), no.~1, 1--15.
+\doi{10.1017/S0963548317000396}{Erratum}, ibid., no.~6, 952--953.
+Revised text, \preprint{1403.1601v4}.
+
+\bibitem{DIMS}
+S. Das, Sk Samim Islam, A. Mohapatra and S. Sen,
+\emph{An improved upper bound for the Tur\'an number of the hexagon}.
+Preprint (2026), \preprint{2609.10003}.
+
+\bibitem{FNV}
+Z. F\"uredi, A. Naor and J. Verstra\"ete,
+\doi{10.1016/j.aim.2005.04.011}{On the Tur\'an number for the hexagon}.
+\emph{Adv. Math.} \textbf{203} (2006), no.~2, 476--496.
+
+\bibitem{He}
+Z. He, \doi{10.37236/9861}{A new upper bound on extremal number of even cycles}.
+\emph{Electron. J. Combin.} \textbf{28} (2021), no.~2, Paper~P2.41.
+
+\bibitem{NV}
+A. Naor and J. Verstra\"ete,
+\doi{10.1017/S0963548305007029}{A note on bipartite graphs without \(2k\)-cycles}.
+\emph{Combin. Probab. Comput.} \textbf{14} (2005), nos.~5--6, 845--849.
+
+\bibitem{P}
+O. Pikhurko,
+\doi{10.1090/S0002-9939-2012-11274-2}{A note on the Tur\'an function of even cycles}.
+\emph{Proc. Amer. Math. Soc.} \textbf{140} (2012), no.~11, 3687--3692.
+
+\bibitem{V}
+J. Verstra\"ete,
+\doi{10.1017/S0963548300004478}{On arithmetic progressions of cycle lengths in graphs}.
+\emph{Combin. Probab. Comput.} \textbf{9} (2000), no.~4, 369--373.
+\end{thebibliography}
+\end{document}

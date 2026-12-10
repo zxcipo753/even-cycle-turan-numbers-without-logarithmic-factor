@@ -1,0 +1,41 @@
+{
+  "title": "Even-cycle Turán numbers without a logarithmic factor",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-11",
+  "version": "1.0.0",
+  "doi": "10.5281/zenodo.25065194",
+  "description": "<p>For each fixed integer <i>k</i> ≥ 4, the leading coefficient of ex(<i>n</i>, C<sub>2<i>k</i></sub>) on the scale <i>n</i><sup>1+1/<i>k</i></sup> is at most ((√6 + arsinh √2)/2)√<i>k</i>. This removes the factor √(log <i>k</i>) from the previous upper bound for the sequence of leading coefficients. A self-contained trilayer embedding controls the ranks of parents in breadth-first search. Peeling at every threshold with the degree labels held fixed gives a transfer operator with square-root weight.</p><p>For the octagon, an orientation defined by abundant triples and a maximum-cut inequality give leading coefficients at most 0.818940 in general graphs and 0.691360 in bipartite graphs of the same total order, both with linear additive error. The abstract maximum for intersecting layered paths of degree bound <i>d</i> is <i>M</i>(<i>k</i>,<i>d</i>) = <i>d</i><sup><i>k</i>−2</sup>. In a decagon-free host the sharp local maximum is 48, giving the upper coefficient 48<sup>1/5</sup>/2 (approximately 1.084472).</p>",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Extremal graph theory",
+    "Even cycles",
+    "Turán numbers",
+    "05C35",
+    "05C38"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/even-cycle-turan-numbers-without-logarithmic-factor/tree/v1.0.0",
+      "scheme": "url",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.25065193",
+      "scheme": "doi",
+      "relation": "isVersionOf",
+      "resource_type": "publication-preprint"
+    }
+  ]
+}

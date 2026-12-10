@@ -1,0 +1,28 @@
+abstract k=4 d=3 distinct paths = distinct color strings = 9
+abstract k=5 d=4 distinct paths = distinct color strings = 64
+abstract k=6 d=5 distinct paths = distinct color strings = 625
+abstract k=7 d=6 distinct paths = distinct color strings = 7776
+abstract k=8 d=7 distinct paths = distinct color strings = 117649
+all 65536 subfamilies of [2]^4: 6561 intersecting, maximum 8
+three-edge blocks d=3: 512 masks, 271 avoid C8, maximum 6
+three-edge blocks d=4: 65536 masks, 28865 avoid C10, maximum 12
+near-complete d=2: a spanning cycle in all 5 masks
+near-complete d=3: a spanning cycle in all 46 masks
+near-complete d=4: a spanning cycle in all 697 masks
+near-complete d=5: a spanning cycle in all 15276 masks
+trilayer terminal recurrence: D=3..64, five rational ratios; boundary margin 5k/9
+exact pruning and entropy exponent identities k=4..500; square-root envelopes through k=10000
+maximizing-subgraph error checked for both losses through k=500
+rational series certificate: 3.595705577563 < transfer integral < 3.595705577564
+k      raw     3-step    transfer     best    bipartite    Pikhurko   BJ(log_e)       He
+    4   0.8660    0.8660     0.8660    0.8189      0.6914          3    221.8071    84.2486
+    5   1.1487    1.0845     1.1487    1.0845      0.9441          4    287.9050   101.4909
+    6   1.4620    1.4086     1.4620    1.4086      1.2550          5    351.1117   117.3061
+    7   1.7980    1.7518     1.7784    1.7447      1.5803          6    411.8715   132.0430
+    8   2.1518    2.1107     2.0734    2.0620      1.8909          7    470.5239   145.9229
+   10   2.8998    2.8658     2.5983    2.5983      2.4243          9    582.5131   171.6773
+   20   7.0770    7.0579     4.6058    4.6058      4.4489         19   1071.7858   276.9309
+  100  45.1536   45.1490    12.4094   12.4094     12.3236         99   3684.1361   767.7641
+k=10000 integer transfer test vector: 9999 rows, rho=271.387455176, C=9999.0
+10000 4990.2992 4990.2991   135.6395  135.6395    135.6301       9999  73682.7230 10857.8247
+integral coefficient / sqrt(k) = 1.797852788782; He first below Pikhurko at k=12028

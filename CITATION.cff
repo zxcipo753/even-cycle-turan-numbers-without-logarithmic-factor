@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using this work."
+title: "Even-cycle Turán numbers without a logarithmic factor"
+type: software
+authors: &authors
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: Peng
+    given-names: Qian
+    email: "qianpeng@student.unimelb.edu.au"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+version: "1.0.0"
+date-released: "2026-12-11"
+repository-code: "https://github.com/zxcipo753/even-cycle-turan-numbers-without-logarithmic-factor"
+doi: "10.5281/zenodo.25065194"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25065193"
+    description: "Concept DOI for all versions."
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - extremal graph theory
+  - even cycles
+  - Turán numbers
+preferred-citation:
+  type: unpublished
+  title: "Even-cycle Turán numbers without a logarithmic factor"
+  authors: *authors
+  year: 2026
+  month: 12
+  doi: "10.5281/zenodo.25065194"
+  url: "https://zenodo.org/records/25065194"

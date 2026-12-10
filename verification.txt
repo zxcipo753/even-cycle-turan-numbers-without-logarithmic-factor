@@ -1,0 +1,5 @@
+verify_constants.py matched constants.txt under -I -B and -O
+verify_peeling.py matched peeling.txt under -I -B and -O
+verify_stationary.py matched stationary.txt under -I -B and -O
+C++20 release build, checks enabled with -DNDEBUG, matched graphs.txt
+all four transcripts reproduced
