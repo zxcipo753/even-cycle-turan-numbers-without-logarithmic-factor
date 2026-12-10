@@ -1,5 +1,43 @@
-verify_constants.py matched constants.txt under -I -B and -O
-verify_peeling.py matched peeling.txt under -I -B and -O
-verify_stationary.py matched stationary.txt under -I -B and -O
-C++20 release build, checks enabled with -DNDEBUG, matched graphs.txt
-all four transcripts reproduced
+AST checked: 4 Python files, zero bare asserts
+verify_incidence.py (identical output in both modes)
+11 overlap types yield the required cycle; overlapping 4-versus-2 counterexample checked
+12288 colored peeling tests, 3861 nonempty cores; all deletion causes exercised
+endpoint budgets and 21333 witness-intersection bounds checked
+verify_spectral.py (identical output in both modes)
+old transfer: 3121248 rigorously rounded rows, k=4..2499; large-k margin > 0.04
+k=100  normalized finite spectral radius in [2.589624, 2.589625]
+k=1000  normalized finite spectral radius in [2.661107, 2.661108]
+k=10000  normalized finite spectral radius in [2.703612, 2.703613]
+all-k affine bound: floor cutoffs k=9..2500; alternating two-state products checked
+uniform 4/5 coefficient: k=4..1024, both cut positions; rational tail k>=65536
+verify_structure.py (identical output in both modes)
+maximal-intersection reservation: 15632 stars with repeated sets allowed
+colored and homogeneous path-extension cases: 17105 long-neighbor placements
+stationary inequalities and explicit four-walk sums: 728 oriented hosts
+regular blow-up: 372 vertices, degree 6, base girth 12; lift counts [(3, 5580), (9, 9300)]
+C8 general 0.7731602853, bipartite 0.6546707148
+C10 general 0.9375799862, bipartite 0.8118262394, switch 0.8131051552
+k=5 ranks [4, 4, 3, 2], cut products [16, 24, 24, 16], M=24
+k=6 ranks [5, 5, 3, 2, 2], cut products [149, 215, 81, 215, 149], M=215
+k=7 ranks [6, 6, 4, 3, 2, 2], cut products [1212, 1608, 816, 816, 1608, 1212], M=1608
+k=8 ranks [7, 7, 4, 3, 2, 2, 2], cut products [8877, 13818, 6480, 9801, 6480, 13818, 8877], M=13818
+original k=6 local interval [400,400]
+original k=7 local interval [4320,5184]
+original k=8 local interval [60025,84035]
+verify_blocks.cpp (80 endpoint boxes)
+six-edge decagon masks surviving: 48 rectangles
+k=4 box 3x3 maximum 4, search nodes 12, forbidden 8
+k=5 box 4x4 maximum 6, search nodes 42, forbidden 33
+k=6 box 5x5 maximum 9, search nodes 157, forbidden 132
+k=7 box 6x6 maximum 12, search nodes 586, forbidden 527
+k=8 box 7x7 maximum 16, search nodes 2655, forbidden 2489
+verify_decagon.cpp
+robust k=5 four-step ceiling 16, nodes 806
+verify_four.cpp
+k=6 four-step upper 75, nodes 2552, profiles of 4 middles tested 2157
+k=7 four-step upper 144, nodes 15650, profiles of 5 middles tested 13177
+k=8 four-step upper 245, nodes 91031, profiles of 6 middles tested 77544
+verify_uniform.cpp
+k=10000: general edge coefficient at most 3847/50 = 76.94
+uniform 4/5 coefficient: k=1025..65535, 495 intervals, 7807769 certified rows
+All computations completed.

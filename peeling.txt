@@ -1,9 +1,0 @@
-all 4096 labelled 3-by-2-by-3 trilayers, 12288 threshold tests, 3261 nonempty cores
-peeling events [('left', 21486), ('middle-left', 504), ('middle-right', 9870), ('right', 21486)]
-cycle-free block subgraphs: 288 rooted searches, 27 original rank violations, 88 deleted incidences
-two-end transfer with three-edge caps: 74 distance-k pairs, 85200 retained paths
-opposite triple roles, overlap 0, octagon [1, 0, 2, 6, 3, 7, 4, 8]
-opposite triple roles, overlap 1, octagon [1, 0, 2, 6, 3, 7, 4, 8]
-opposite triple roles, overlap 2, octagon [1, 6, 0, 7, 2, 8, 3, 9]
-all monotone interval tests on block witnesses: 834 roots; refined barriers: 22 endpoint directions
-cycle-free unpruned endpoint lower witnesses for k=6,7,8: 400, 4320, 60025

@@ -1,9 +1,10 @@
 .DS_Store
 __pycache__/
 .verify_*/
+.c2k-check-*/
 *.aux
 *.log
 *.out
 *.xdv
-/even-cycle-turan-numbers-without-logarithmic-factor-v1.0.0.tar.gz
+/even-cycle-turan-numbers-without-logarithmic-factor-v*.tar.gz
 /SHA256SUMS.txt

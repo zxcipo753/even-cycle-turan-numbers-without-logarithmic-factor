@@ -3,9 +3,9 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-11",
-  "version": "1.0.0",
-  "doi": "10.5281/zenodo.25065194",
-  "description": "<p>For each fixed integer <i>k</i> ≥ 4, the leading coefficient of ex(<i>n</i>, C<sub>2<i>k</i></sub>) on the scale <i>n</i><sup>1+1/<i>k</i></sup> is at most ((√6 + arsinh √2)/2)√<i>k</i>. This removes the factor √(log <i>k</i>) from the previous upper bound for the sequence of leading coefficients. A self-contained trilayer embedding controls the ranks of parents in breadth-first search. Peeling at every threshold with the degree labels held fixed gives a transfer operator with square-root weight.</p><p>For the octagon, an orientation defined by abundant triples and a maximum-cut inequality give leading coefficients at most 0.818940 in general graphs and 0.691360 in bipartite graphs of the same total order, both with linear additive error. The abstract maximum for intersecting layered paths of degree bound <i>d</i> is <i>M</i>(<i>k</i>,<i>d</i>) = <i>d</i><sup><i>k</i>−2</sup>. In a decagon-free host the sharp local maximum is 48, giving the upper coefficient 48<sup>1/5</sup>/2 (approximately 1.084472).</p>",
+  "version": "2.0.0",
+  "doi": "10.5281/zenodo.25067014",
+  "description": "<p>For each fixed integer <i>k</i> ≥ 4, let γ<sub><i>k</i></sub> = lim sup<sub><i>n</i>→∞</sub> ex(<i>n</i>, C<sub>2<i>k</i></sub>) / <i>n</i><sup>1+1/<i>k</i></sup>. We prove that γ<sub><i>k</i></sub> ≤ (4/5)√<i>k</i> for every <i>k</i> ≥ 4, and asymptotically γ<sub><i>k</i></sub> ≤ √(<i>k</i>/2) + <i>O</i>(<i>k</i><sup>1/4</sup>√(log <i>k</i>)), so lim sup<sub><i>k</i>→∞</sub> γ<sub><i>k</i></sub>/√<i>k</i> ≤ 1/√2, with additive error <i>O</i><sub><i>k</i></sub>(<i>n</i><sup>1+1/<i>k</i>−1/[<i>k</i>(<i>k</i>−1)]</sup>). A self-contained red/blue colored trilayer embedding with two distinguished parents controls the sum of parent degrees in breadth-first search, breaking past the exact limiting spectral radius 2√(2<i>k</i>) of the rank-by-rank transfer operator <i>T</i><sub><i>k</i></sub>.</p><p>For small even cycles, two-sided abundant orientations and weighted walk bounds yield ex(<i>n</i>, C<sub>8</sub>) ≤ 0.773160 <i>n</i><sup>5/4</sup> + <i>O</i>(<i>n</i>) and ex(<i>n</i>, C<sub>10</sub>) ≤ 0.937580 <i>n</i><sup>6/5</sup> + <i>O</i>(<i>n</i>) (bipartite total-order coefficients 0.654671 and 0.811826), together with upper coefficients 1.223798, 1.435525, and 1.646363 for C<sub>12</sub>, C<sub>14</sub>, and C<sub>16</sub> (and 76.94 at <i>k</i> = 10,000). We also determine the exact unfiltered two-endpoint local maximum 400 for C<sub>12</sub> (alongside 9 and 48 for C<sub>8</sub> and C<sub>10</sub>, and <i>d</i><sup><i>k</i>−2</sup> in the abstract layered model), narrow C<sub>14</sub> and C<sub>16</sub> to [4320, 5184] and [60025, 84035], and construct regular C<sub>2<i>k</i></sub>-free graphs exhibiting a barrier to purely stationary-mass <i>o</i>(√<i>k</i>) arguments.</p>",
   "creators": [
     {
       "name": "Wu, Peiwei",
@@ -26,7 +26,7 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/zxcipo753/even-cycle-turan-numbers-without-logarithmic-factor/tree/v1.0.0",
+      "identifier": "https://github.com/zxcipo753/even-cycle-turan-numbers-without-logarithmic-factor/tree/v2.0.0",
       "scheme": "url",
       "relation": "isSupplementTo",
       "resource_type": "software"

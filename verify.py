@@ -1,50 +1,79 @@
-"""Rebuild and check every saved transcript. All temporary files stay beside this script."""
+"""Run every local certificate and compare the two Python interpreter modes."""
+
 import ast
-from pathlib import Path
-import shutil
+import os
 import subprocess
 import sys
 import tempfile
-
-ROOT = Path(__file__).resolve().parent
-TESTS = (("verify_constants.py", "constants.txt"),
-         ("verify_peeling.py", "peeling.txt"),
-         ("verify_stationary.py", "stationary.txt"))
+from pathlib import Path
 
 
-def run(args):
-    result = subprocess.run(args, cwd=str(ROOT), stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    if not (result.returncode == 0):
-        raise RuntimeError("{} failed with status {}\n{}".format(args[0], result.returncode, result.stderr.decode()))
-    if not (result.stderr == b""):
-        raise RuntimeError("unexpected stderr: " + result.stderr.decode())
+def check(ok, message):
+    if not (ok):
+        raise RuntimeError(message)
+
+
+def run(command, root):
+    result = subprocess.run(
+        command,
+        cwd=str(root),
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
+    )
+    if not (result.returncode == 0 and not result.stderr):
+        raise RuntimeError(
+            "verification command failed: %s\n%s"
+            % (" ".join(map(str, command)), result.stderr.decode())
+        )
     return result.stdout
 
 
-def compare(stdout, filename):
-    if not (stdout == (ROOT / filename).read_bytes()):
-        raise RuntimeError("output differs from " + filename)
-
-
 def main():
-    for name in ["verify.py"] + [name for name, _ in TESTS]:
-        tree = ast.parse((ROOT / name).read_text())
-        if not (all(not isinstance(node, ast.Assert) for node in ast.walk(tree))):
-            raise RuntimeError("optimization-sensitive check in " + name)
-    for script, transcript in TESTS:
-        for flags in (["-I", "-B"], ["-O"]):
-            compare(run([sys.executable] + flags + [script]), transcript)
-        print(script + " matched " + transcript + " under -I -B and -O")
-    compiler = shutil.which("clang++") or shutil.which("c++")
-    if not (compiler):
-        raise RuntimeError("a C++20 compiler is required")
-    with tempfile.TemporaryDirectory(dir=str(ROOT), prefix=".verify_") as build:
-        executable = str(Path(build) / "graphs")
-        run([compiler, "-std=c++20", "-O2", "-Wall", "-Wextra", "-Werror", "-DNDEBUG",
-             "verify_graphs.cpp", "-o", executable])
-        compare(run([executable]), "graphs.txt")
-    print("C++20 release build, checks enabled with -DNDEBUG, matched graphs.txt")
-    print("all four transcripts reproduced")
+    root = Path(__file__).resolve().parent
+    files = sorted(root.glob("verify*.py"))
+    for path in files:
+        tree = ast.parse(path.read_text(), filename=path.name)
+        check(
+            not any(isinstance(n, ast.Assert) for n in ast.walk(tree)),
+            "bare assert in " + path.name,
+        )
+    print("AST checked: %d Python files, zero bare asserts" % len(files), flush=True)
+    for path in files:
+        if path.name == "verify.py":
+            continue
+        first = run([sys.executable, "-I", "-B", path.name], root)
+        second = run([sys.executable, "-O", path.name], root)
+        check(first == second, "Python mode difference in " + path.name)
+        print(path.name + " (identical output in both modes)")
+        print(first.decode().rstrip(), flush=True)
+    flags = ["-std=c++20", "-O2", "-Wall", "-Wextra", "-Werror", "-DNDEBUG"]
+    with tempfile.TemporaryDirectory(prefix=".c2k-check-", dir=str(root)) as temp:
+        for path in sorted(root.glob("verify*.cpp")):
+            exe = Path(temp) / path.stem
+            run([os.environ.get("CXX", "c++"), *flags, str(path), "-o", str(exe)], root)
+            output = run([str(exe)], root).decode().splitlines()
+            if path.name == "verify_blocks.cpp":
+                summaries = [
+                    line
+                    for line in output
+                    if "rectangles" in line
+                    or any(
+                        ("box %dx%d " % (d, d)) in line
+                        and line.startswith("k=%d " % (d + 1))
+                        for d in range(3, 8)
+                    )
+                ]
+                check(
+                    len(output) == 1 + sum(d * (d + 1) // 2 for d in range(3, 8)),
+                    "box count",
+                )
+                print(path.name + " (%d endpoint boxes)" % (len(output) - 1))
+                print("\n".join(summaries))
+            else:
+                print(path.name)
+                print("\n".join(output))
+    print("All computations completed.")
 
 
 if __name__ == "__main__":

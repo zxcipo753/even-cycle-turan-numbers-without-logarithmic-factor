@@ -10,10 +10,10 @@ authors: &authors
     given-names: Qian
     email: "qianpeng@student.unimelb.edu.au"
     orcid: "https://orcid.org/0009-0009-2486-2485"
-version: "1.0.0"
+version: "2.0.0"
 date-released: "2026-12-11"
 repository-code: "https://github.com/zxcipo753/even-cycle-turan-numbers-without-logarithmic-factor"
-doi: "10.5281/zenodo.25065194"
+doi: "10.5281/zenodo.25067014"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25065193"
@@ -31,5 +31,5 @@ preferred-citation:
   authors: *authors
   year: 2026
   month: 12
-  doi: "10.5281/zenodo.25065194"
-  url: "https://zenodo.org/records/25065194"
+  doi: "10.5281/zenodo.25067014"
+  url: "https://zenodo.org/records/25067014"
